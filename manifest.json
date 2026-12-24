@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "PUXEK ANIMALS",
+  "short_name": "PUXEK",
+  "description": "A cosy little world of pixel pets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffe8f1",
+  "theme_color": "#ffb6d0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
