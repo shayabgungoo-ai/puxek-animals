@@ -1,11 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>PUXEK ANIMALS</title>
-    <link rel="stylesheet" href="style.css">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- PWA settings -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#ffb6d0">
+
+    <!-- iPhone settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="PUXEK ANIMALS">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- App icons -->
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon.png">
 </head>
+
 <body>
 
     <div id="loading-screen">
@@ -47,6 +65,7 @@
                     <span>Happiness</span>
                     <span id="happiness-number">80%</span>
                 </div>
+
                 <div class="happiness-track">
                     <div id="happiness-bar"></div>
                 </div>
@@ -70,9 +89,17 @@
             </div>
 
             <div class="action-buttons">
-                <button id="feed-button" type="button">🍓 Feed</button>
-                <button id="play-button" type="button">🧸 Play</button>
-                <button id="sleep-button" type="button">🌙 Sleep</button>
+                <button id="feed-button" type="button">
+                    🍓 Feed
+                </button>
+
+                <button id="play-button" type="button">
+                    🧸 Play
+                </button>
+
+                <button id="sleep-button" type="button">
+                    🌙 Sleep
+                </button>
             </div>
 
             <button id="sound-toggle" class="sound-toggle" type="button">
@@ -94,6 +121,26 @@
 
     </main>
 
-    <script src="script.js"></script>
+    <!-- Main game JavaScript -->
+    <script src="./script.js"></script>
+
+    <!-- Offline support -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then((registration) => {
+                        console.log("PUXEK ANIMALS offline support ready!");
+                    })
+                    .catch((error) => {
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+                    });
+            });
+        }
+    </script>
+
 </body>
 </html>
