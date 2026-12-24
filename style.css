@@ -1,0 +1,459 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff0f5;
+    color: #30283b;
+    font-family: 'Nunito', sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* LOADING SCREEN */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #ffe1ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.loading-content {
+    width: min(85%, 360px);
+}
+
+.loading-content h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #30283b;
+}
+
+.loading-heart {
+    font-size: 48px;
+    margin: 24px 0;
+}
+
+.loading-content p {
+    font-weight: 800;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 18px;
+    border: 3px solid #30283b;
+    background: white;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+#loading-progress {
+    width: 0%;
+    height: 100%;
+    background: #ff5790;
+    transition: width 0.1s linear;
+}
+
+/* MAIN INTERFACE */
+
+#main-interface {
+    display: none;
+    width: min(100%, 600px);
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+.top-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.top-header h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(17px, 5vw, 25px);
+    line-height: 1.7;
+    color: #e65d91;
+}
+
+.top-header p {
+    color: #8e7183;
+    font-weight: 700;
+}
+
+/* PET CARD */
+
+.pet-card {
+    background: #fffafd;
+    border: 3px solid #30283b;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 5px 5px 0 #e6a6c1;
+}
+
+.pet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pet-heading h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.pet-heading p {
+    margin: 4px 0;
+    color: #a17b94;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.level {
+    background: #ffe0ec;
+    border: 2px solid #30283b;
+    padding: 9px;
+    border-radius: 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+}
+
+/* PET WORLD */
+
+#pet-stage {
+    position: relative;
+    height: 240px;
+    margin: 18px 0;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #bdeaff 0%,
+        #d8f2ff 65%,
+        #b7e6a5 65%,
+        #8fd18c 100%
+    );
+    border: 3px solid #30283b;
+    border-radius: 12px;
+}
+
+/* CLOUDS */
+
+#pet-stage::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 25px;
+    width: 65px;
+    height: 15px;
+    background: #ffffff;
+    box-shadow:
+        12px -10px 0 #ffffff,
+        25px -5px 0 #ffffff,
+        38px 0 0 #ffffff,
+        155px 35px 0 #ffffff,
+        167px 25px 0 #ffffff,
+        180px 35px 0 #ffffff;
+    image-rendering: pixelated;
+    z-index: 0;
+}
+
+/* GRASS AND FLOWERS */
+
+#pet-stage::after {
+    content: "✿  ✦  ✿       ✿  ✦  ✿";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    padding-top: 5px;
+    text-align: center;
+    color: #fff4a8;
+    font-size: 17px;
+    letter-spacing: 8px;
+    background: #8fd18c;
+    border-top: 4px solid #6ebd76;
+    z-index: 0;
+}
+
+/* PET CANVAS */
+
+#pet-canvas {
+    position: absolute;
+    width: 192px;
+    height: 192px;
+    bottom: 28px;
+    left: 0;
+    z-index: 1;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: pointer;
+}
+
+#pet-mood {
+    text-align: center;
+    min-height: 24px;
+    font-weight: 800;
+    color: #a45f83;
+}
+
+/* HAPPINESS */
+
+.happiness-section {
+    margin-top: 20px;
+}
+
+.happiness-heading,
+.love-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.happiness-track {
+    height: 15px;
+    background: #f0dce6;
+    border: 2px solid #30283b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#happiness-bar {
+    width: 80%;
+    height: 100%;
+    background: #ff8db5;
+    transition: width 0.3s ease;
+}
+
+/* LOVE HEARTS */
+
+.love-section {
+    margin-top: 24px;
+    padding: 15px;
+    background: #fff0f5;
+    border: 2px solid #e9b2c8;
+    border-radius: 12px;
+}
+
+.love-heading {
+    margin-bottom: 13px;
+}
+
+.pixel-hearts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 8px 0;
+}
+
+.pixel-heart {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 27px;
+    background: #aaaab3;
+
+    clip-path: polygon(
+        0 20%,
+        10% 20%,
+        10% 5%,
+        40% 5%,
+        40% 20%,
+        60% 20%,
+        60% 5%,
+        90% 5%,
+        90% 20%,
+        100% 20%,
+        100% 55%,
+        90% 55%,
+        90% 70%,
+        75% 70%,
+        75% 85%,
+        60% 85%,
+        60% 100%,
+        40% 100%,
+        40% 85%,
+        25% 85%,
+        25% 70%,
+        10% 70%,
+        10% 55%,
+        0 55%
+    );
+
+    filter:
+        drop-shadow(1px 0 0 #17131c)
+        drop-shadow(-1px 0 0 #17131c)
+        drop-shadow(0 1px 0 #17131c)
+        drop-shadow(0 -1px 0 #17131c);
+}
+
+.pixel-heart.earned {
+    background: #ff5790;
+}
+
+.pixel-heart.locked {
+    background: #aaaab3;
+}
+
+#care-progress {
+    text-align: center;
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9a7187;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.action-buttons button {
+    border: 2px solid #30283b;
+    border-radius: 10px;
+    padding: 12px 5px;
+    background: #ffd7e6;
+    color: #30283b;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 4px 0 #d69bb5;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.action-buttons button:hover {
+    background: #ffc3da;
+}
+
+.action-buttons button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #d69bb5;
+}
+
+/* SOUND BUTTON */
+
+.sound-toggle {
+    display: block;
+    margin: 15px auto 0;
+    padding: 10px 18px;
+    background: #ffe0ec;
+    color: #30283b;
+    border: 2px solid #30283b;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #d69bb5;
+}
+
+.sound-toggle:hover {
+    background: #ffc3da;
+}
+
+/* COLLECTION */
+
+.collection-section {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.collection-section h2 {
+    font-size: 21px;
+}
+
+.collection-section > p {
+    color: #9a7187;
+    font-weight: 700;
+}
+
+#animal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.animal-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 5px;
+    background: #fffafd;
+    border: 2px solid #e6b4ca;
+    border-radius: 12px;
+    color: #30283b;
+    font-weight: 800;
+    transition: transform 0.15s;
+}
+
+.animal-choice:hover {
+    transform: translateY(-3px);
+}
+
+.animal-choice.selected {
+    border: 3px solid #ff5790;
+    background: #ffe3ed;
+}
+
+.animal-choice canvas {
+    width: 75px;
+    height: 75px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #aa8298;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.creator-credit {
+    margin-top: 8px;
+    color: #e65d91;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 400px) {
+    .pet-card {
+        padding: 14px;
+    }
+
+    .pixel-hearts {
+        gap: 10px;
+    }
+
+    .pixel-heart {
+        width: 26px;
+        height: 24px;
+    }
+
+    .action-buttons button {
+        font-size: 12px;
+    }
+}

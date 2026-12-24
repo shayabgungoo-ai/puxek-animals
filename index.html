@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUXEK ANIMALS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>PUXEK ANIMALS</h1>
+            <div class="loading-heart">❤️</div>
+            <p>Getting your little friends ready...</p>
+            <div class="loading-bar">
+                <div id="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-interface">
+
+        <header class="top-header">
+            <h1>PUXEK ANIMALS</h1>
+            <p>Your little friends are waiting!</p>
+        </header>
+
+        <section class="pet-card">
+
+            <div class="pet-heading">
+                <div>
+                    <h2 id="pet-name">Mochi</h2>
+                    <p id="pet-type">CAT</p>
+                </div>
+                <span class="level">LVL 01</span>
+            </div>
+
+            <div id="pet-stage">
+                <canvas id="pet-canvas" width="192" height="192"></canvas>
+            </div>
+
+            <p id="pet-mood">Hello! I'm happy you're here! ♡</p>
+
+            <div class="happiness-section">
+                <div class="happiness-heading">
+                    <span>Happiness</span>
+                    <span id="happiness-number">80%</span>
+                </div>
+                <div class="happiness-track">
+                    <div id="happiness-bar"></div>
+                </div>
+            </div>
+
+            <div class="love-section">
+                <div class="love-heading">
+                    <span>Love Hearts</span>
+                    <span id="love-count">1 / 5</span>
+                </div>
+
+                <div
+                    id="love-hearts"
+                    class="pixel-hearts"
+                    aria-label="1 of 5 love hearts earned">
+                </div>
+
+                <p id="care-progress">
+                    0/3 care days towards your next heart
+                </p>
+            </div>
+
+            <div class="action-buttons">
+                <button id="feed-button" type="button">🍓 Feed</button>
+                <button id="play-button" type="button">🧸 Play</button>
+                <button id="sleep-button" type="button">🌙 Sleep</button>
+            </div>
+
+            <button id="sound-toggle" class="sound-toggle" type="button">
+                🔊 Sound ON
+            </button>
+
+        </section>
+
+        <section class="collection-section">
+            <h2>Your Animal Collection</h2>
+            <p>Choose a little friend!</p>
+            <div id="animal-grid"></div>
+        </section>
+
+        <footer>
+            <p>Made with love ♡ PUXEK ANIMALS</p>
+            <p class="creator-credit">Made by Shayan ♡</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
